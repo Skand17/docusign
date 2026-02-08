@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Signer — Sign PDFs & Documents Online</title>
+    <meta name="description" content="Upload and sign PDF, DOC, DOCX files directly in your browser. Free, private, no server upload required.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <path d="M12 18l4-4-1.5-1.5L12 15l-2.5-2.5L8 14l4 4z"></path>
+            </svg>
+            <h1 class="header-title">Document Signer</h1>
+        </div>
+        <div class="header-right">
+            <button id="themeToggle" class="btn-icon" title="Toggle theme">
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Upload Screen -->
+        <section id="uploadScreen" class="upload-screen">
+            <div id="dropZone" class="drop-zone">
+                <svg class="drop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <h2 class="drop-title">Drop your document here</h2>
+                <p class="drop-subtitle">or click to browse files</p>
+                <p class="drop-formats">Supports PDF, DOC, DOCX</p>
+                <input type="file" id="fileInput" accept=".pdf,.doc,.docx" hidden>
+            </div>
+        </section>
+
+        <!-- Editor Screen -->
+        <section id="editorScreen" class="editor-screen hidden">
+            <!-- Toolbar -->
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <button id="btnNewFile" class="btn btn-secondary" title="Upload new file">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="12" y1="11" x2="12" y2="17"></line>
+                            <line x1="9" y1="14" x2="15" y2="14"></line>
+                        </svg>
+                        <span>New File</span>
+                    </button>
+                    <span id="fileName" class="file-name"></span>
+                </div>
+                <div class="toolbar-center">
+                    <button id="btnPrevPage" class="btn-icon" title="Previous page">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                    </button>
+                    <span id="pageInfo" class="page-info">Page 1 / 1</span>
+                    <button id="btnNextPage" class="btn-icon" title="Next page">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+                <div class="toolbar-right">
+                    <button id="btnAddSignature" class="btn btn-primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                            <path d="M12 20h9"></path>
+                            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                        </svg>
+                        <span>Add Signature</span>
+                    </button>
+                    <button id="btnDownload" class="btn btn-success">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <span>Download</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Document Viewer -->
+            <div id="viewerContainer" class="viewer-container">
+                <div id="documentViewer" class="document-viewer">
+                    <canvas id="pdfCanvas"></canvas>
+                    <div id="docxViewer" class="docx-viewer hidden"></div>
+                    <!-- Signatures placed on document will be appended here -->
+                </div>
+                <p id="placementHint" class="placement-hint hidden">Click on the document to place your signature</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Signature Modal -->
+    <div id="signatureModal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create Your Signature</h2>
+                <button id="btnCloseModal" class="btn-icon modal-close">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Tabs -->
+            <div class="modal-tabs">
+                <button class="tab-btn active" data-tab="draw">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                        <path d="M12 20h9"></path>
+                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                    </svg>
+                    Draw
+                </button>
+                <button class="tab-btn" data-tab="type">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                        <polyline points="4 7 4 4 20 4 20 7"></polyline>
+                        <line x1="9" y1="20" x2="15" y2="20"></line>
+                        <line x1="12" y1="4" x2="12" y2="20"></line>
+                    </svg>
+                    Type
+                </button>
+                <button class="tab-btn" data-tab="upload">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                        <polyline points="21 15 16 10 5 21"></polyline>
+                    </svg>
+                    Upload
+                </button>
+            </div>
+
+            <!-- Draw Tab -->
+            <div id="tabDraw" class="tab-panel active">
+                <div class="signature-pad-wrapper">
+                    <canvas id="signatureCanvas" width="500" height="200"></canvas>
+                </div>
+                <div class="pad-controls">
+                    <div class="color-picker">
+                        <button class="color-btn active" data-color="#000000" style="background:#000000" title="Black"></button>
+                        <button class="color-btn" data-color="#1a237e" style="background:#1a237e" title="Navy"></button>
+                        <button class="color-btn" data-color="#b71c1c" style="background:#b71c1c" title="Red"></button>
+                    </div>
+                    <div class="stroke-picker">
+                        <label>Size:</label>
+                        <input type="range" id="strokeSize" min="1" max="6" value="2">
+                    </div>
+                    <button id="btnClearPad" class="btn btn-secondary btn-sm">Clear</button>
+                </div>
+            </div>
+
+            <!-- Type Tab -->
+            <div id="tabType" class="tab-panel hidden">
+                <input type="text" id="signatureText" class="signature-input" placeholder="Type your name...">
+                <div class="font-options">
+                    <button class="font-btn active" data-font="'Dancing Script', cursive" style="font-family:'Dancing Script',cursive">Signature</button>
+                    <button class="font-btn" data-font="'Brush Script MT', cursive" style="font-family:'Brush Script MT',cursive">Script</button>
+                    <button class="font-btn" data-font="'Georgia', serif" style="font-family:'Georgia',serif">Formal</button>
+                </div>
+                <div class="typed-preview">
+                    <p id="typedPreview" class="typed-signature" style="font-family:'Dancing Script',cursive"></p>
+                </div>
+            </div>
+
+            <!-- Upload Tab -->
+            <div id="tabUpload" class="tab-panel hidden">
+                <div id="sigUploadZone" class="sig-upload-zone">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="40" height="40">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                        <polyline points="21 15 16 10 5 21"></polyline>
+                    </svg>
+                    <p>Upload signature image</p>
+                    <span>PNG or JPG with transparent background works best</span>
+                    <input type="file" id="sigImageInput" accept="image/*" hidden>
+                </div>
+                <div id="sigImagePreview" class="sig-image-preview hidden">
+                    <img id="uploadedSigImage" alt="Uploaded signature">
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="modal-footer">
+                <button id="btnCancelSig" class="btn btn-secondary">Cancel</button>
+                <button id="btnConfirmSig" class="btn btn-primary">Add Signature</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    </script>
+    <script src="js/app.js"></script>
+</body>
+</html>
